@@ -1,0 +1,59 @@
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px 10px;
+    font-size: 30px;
+}
+
+.foto-perfil {
+    width: 150px;
+    height: 150px;
+    border-radius: 10%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    margin-bottom: -4px;
+}
+
+main {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.grid-botoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.botao {
+    background-color: #2c3e50;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 8px;
+    display: inline-block;
+    transition: background-color 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.botao:hover {
+    background-color: #677279;
+}
+
+
+footer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+}

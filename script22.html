@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Script 22</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #2c3e50;
+            font-family: Arial;
+        }
+
+        header {
+            background: #aeafaf;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 40px;
+            line-height: 1.5;
+        }
+
+        .foto-perfil {
+            width: 150px;
+            height: 150px;
+            border-radius: 10%;
+            object-fit: cover;
+            border: 4px solid #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            background: #c0c2c2;
+        }
+
+        footer img {
+            width: 350px;
+        }
+
+        .botao {
+            display: inline-block; 
+            background-color: #e47b19;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            
+            transition: all 0.3s ease; 
+            transform: scale(1);      
+            cursor: pointer;
+            border: none;
+        }
+            
+        .botao:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: scale(1.10);
+        }
+
+        a {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="foto.jpg" class="foto-perfil">
+
+        <h1>23 SCRIPTS DO MIGUEL</h1>
+
+    </header>
+
+    <h2 id="resultado"></h2>
+
+    <script>
+        let litros = parseFloat(prompt("Digite a quantidade de Litros:"));
+        let tipo = prompt("Digite o tipo de combustível:\nA - Álcool\nG - Gasolina");
+        
+        let precoLitro = 0;
+        let desconto = 0;
+        let valorTotal = 0;
+
+        if (tipo == 'A' || tipo == 'a') {
+            precoLitro = 4.39;
+            valorTotal = litros * precoLitro;
+
+            if (litros <= 20) {
+                desconto = (valorTotal * 3) / 100;
+            } else {
+                desconto = (valorTotal * 5) / 100;
+            }
+        } 
+        else if (tipo == 'G' || tipo == 'g') {
+            precoLitro = 6.79;
+            valorTotal = litros * precoLitro;
+
+            if (litros <= 20) {
+                desconto = (valorTotal * 4) / 100;
+            } else {
+                desconto = (valorTotal * 6) / 100;
+            }
+        }
+
+        let valorFinal = valorTotal - desconto;
+
+        document.getElementById("resultado").innerHTML = "Valor a pagar: R$ " + valorFinal.toFixed(2);
+
+    </script>
+
+    <footer>
+
+        <img src="pinp.png"> <br>
+        <a href="index.html" target="_blank" class="botao">VOLTAR</a>
+    </footer>
+
+</body>
+
+</html>

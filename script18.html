@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Script 18</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #2c3e50;
+            font-family: Arial;
+        }
+
+        header {
+            background: #aeafaf;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 40px;
+            line-height: 1.5;
+        }
+
+        .foto-perfil {
+            width: 150px;
+            height: 150px;
+            border-radius: 10%;
+            object-fit: cover;
+            border: 4px solid #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            background: #c0c2c2;
+        }
+
+        footer img {
+            width: 350px;
+        }
+
+        .botao {
+            display: inline-block; 
+            background-color: #e47b19;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            
+            transition: all 0.3s ease; 
+            transform: scale(1);      
+            cursor: pointer;
+            border: none;
+        }
+            
+        .botao:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: scale(1.10);
+        }
+
+        a {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <img src="foto.jpg" class="foto-perfil">
+
+        <h1>23 SCRIPTS DO MIGUEL</h1>
+
+    </header>
+
+    <h2 id="resultado"></h2>
+
+    <script>
+
+        let saque = parseInt(prompt(
+
+            "Digite o valor do saque.\n\nPermitido entre R$10 e R$900."
+
+        ));
+
+        if (saque >= 10 && saque <= 900) {
+
+            let n100 = Math.floor(saque / 100);
+            saque %= 100;
+
+            let n50 = Math.floor(saque / 50);
+            saque %= 50;
+
+            let n20 = Math.floor(saque / 20);
+            saque %= 20;
+
+            let n10 = Math.floor(saque / 10);
+
+            document.getElementById("resultado").innerHTML =
+
+                "Notas entregues:<br><br>" +
+
+                n100 + " nota(s) de R$100<br>" +
+
+                n50 + " nota(s) de R$50<br>" +
+
+                n20 + " nota(s) de R$20<br>" +
+
+                n10 + " nota(s) de R$10";
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+
+                "<strong>Valor inválido.</strong>";
+
+        }
+
+    </script>
+
+    <footer>
+
+        <img src="pinp.png"> <br>
+        <a href="index.html" target="_blank" class="botao">VOLTAR</a>
+    </footer>
+
+</body>
+
+</html>
